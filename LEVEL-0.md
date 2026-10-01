@@ -1,4 +1,4 @@
-#Binary exeution
+# Binary exeution
 
 The binary prints a header and prompts for a user input as password for continueing.
 
@@ -23,7 +23,8 @@ bool main(void)
         system("/bin/sh");
     }
     return local_14[0] != 0x149c;
-}```
+}
+```
 
 After decompiling the code with Ghidra and a first analysis we can see, that the user input is compared against the hard coded hex value `0x149c which equals `5276` in decimal numbers and on success opens a shell.
 
