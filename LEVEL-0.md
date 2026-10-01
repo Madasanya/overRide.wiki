@@ -1,4 +1,4 @@
-# Binary exeution
+# Binary execution
 
 The binary prints a header and prompts for a user input as password for continueing.
 
