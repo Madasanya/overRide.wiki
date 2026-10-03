@@ -28,7 +28,7 @@ bool main(void)
 
 # Code analysis / Exploit
 
-After decompiling the code with Ghidra and a first analysis we can see, that the user input is compared against the hard coded hex value `0x149c which equals `5276` in decimal numbers and on success opens a shell.
+After decompiling the code with Ghidra and a first analysis we can see, that the user input is compared against the hard coded hex value `0x149c` which equals `5276` in decimal numbers and on success opens a shell.
 
 Executing the binary and entering the value leads to the .pass file content
 
