@@ -142,7 +142,7 @@ dat_wil
 ```
 The password check does not provide any shell or print of the necessary .pass content fo go to the next level.
 
-Using the vulnerability that the user inputs are not sanatized, a shellcode injection and return value modification to execute this shell will be the necessary approach.
+Using the vulnerability that the user inputs are not sanatized and we can overflow the buffer, a shellcode injection and return value modification to execute this shell will be the necessary approach.
 
 ```bash
 cat /home/users/level02/.pass
