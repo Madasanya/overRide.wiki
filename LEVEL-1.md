@@ -144,13 +144,13 @@ The password check does not provide any shell or print of the necessary .pass co
 
 Using the vulnerability that the user inputs are not sanatized and we can overflow the buffer, a shellcode injection and pointer modification to execute this shell will be the necessary approach.
 
-## shellcode injection
+## Shellcode injection
 
 fgets writes up to 100 bytes from the user input into the variable `a_user_name`.
 The username verification only checks for the first 7 characters and does not contain a length check for the user input. 
 That makes this user input a suitable place to put the shellcode `\x31\xc0\x50\x68\x2f\x2f\x73\x68\x68\x2f\x62\x69\x6e\x89\xe3\x89\xc1\x89\xc2\xb0\x0b\xcd\x80` which with 23 bytes is short enough to fit into the limit of 100 bytes, even when concatenating the necessary username `dat_wil` infront of it to pass the username verification.
 
-## shellcode address calculation
+## Shellcode address calculation
 
 From the dissassembled code 
 
