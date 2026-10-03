@@ -2,6 +2,17 @@
 
 The binary prints a header and prompts for a user input as password for continuing. After input it terminates when input validation failed/wrong password was entered.
 
+```bash
+level00@OverRide:~$ ./level00 
+***********************************
+* 	     -Level00 -		  *
+***********************************
+Password:1234
+
+Invalid Password!
+level00@OverRide:~$
+```
+
 # Ghidra 
 
 ```C
@@ -32,8 +43,12 @@ After decompiling the code with Ghidra and a first analysis we can see, that the
 
 Executing the binary and entering the value leads to a shell with userright of level01. The .pass file content can be obtained with 
 
-`cat /home/users/level01/.pass`
+```bash
+cat /home/users/level01/.pass
+```
 
 and is
 
-`uSq2ehEGT6c9S24zbshexZQBXUGrncxn5sD5QfGL`
+```
+uSq2ehEGT6c9S24zbshexZQBXUGrncxn5sD5QfGL
+```
