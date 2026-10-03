@@ -1,6 +1,6 @@
 # Binary execution
 
-The binary prints a header and prompts for a user input as password for continueing.
+The binary prints a header and prompts for a user input as password for continuing. After input it terminates when input validation failed/wrong password was entered.
 
 # Ghidra 
 
