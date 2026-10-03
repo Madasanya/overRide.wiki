@@ -30,6 +30,10 @@ bool main(void)
 
 After decompiling the code with Ghidra and a first analysis we can see, that the user input is compared against the hard coded hex value `0x149c` which equals `5276` in decimal numbers and on success opens a shell.
 
-Executing the binary and entering the value leads to the .pass file content
+Executing the binary and entering the value leads to a shell with userright of level01. The .pass file content can be obtained with 
+
+`cat /home/users/level01/.pass`
+
+and is
 
 `uSq2ehEGT6c9S24zbshexZQBXUGrncxn5sD5QfGL`
