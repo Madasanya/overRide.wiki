@@ -135,7 +135,11 @@ int verify_user_pass(byte *param_1)
 
 # Code analysis / Exploit
 
-After decompiling the code with Ghidra and a first analysis we can see, that the first user input for the username is compared agains the string ```dat_wil```
+After decompiling the code with Ghidra and a first analysis we can see, that the first user input for the username is compared agains the string 
+
+```bash
+dat_wil
+```
 The password check does not provide any shell or print of the necessary .pass content fo go to the next level.
 
 Using the vulnerability that the user inputs are not sanatized, a shellcode injection and return value modification to execute this shell will be the necessary approach.
