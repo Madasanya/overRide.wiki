@@ -119,7 +119,7 @@ The important observations are:
 * No username length check is apparent in the shown code
 * Additional characters after the first seven do not affect the comparison result
 
-**vverify_user_pass**
+**verify_user_pass**
 
 ```C
 int verify_user_pass(byte *param_1)
