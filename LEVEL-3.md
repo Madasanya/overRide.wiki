@@ -1,74 +1,215 @@
 # Program behavior
 
-The binary prints a string and prompts for a user input. After the user enters an arbitrary string, the program terminate with after printing `child is exiting...`. This indicates that we might deal with forks here.
+The binary prints a string and prompts for a user input. After the user enters an arbitrary string, the program terminate with after printing `Invalid Password`.
 
 ```bash
-level04@OverRide:~$ ./level03 
-Give me some shellcode, k
-test # provided user input
-child is exiting...
-level04@OverRide:~$ 
+level03@OverRide:~$ ./level03 
+***********************************
+*		level03		**
+***********************************
+Password:pass
+
+Invalid Password
+
 ```
 
 # Static analysis 
 
 ## Ghidra
 
-After decompiling the binary with Ghidra we can verify our previous assumption by looking up the `main`. Ideed `fork()` is called and the respective child process is prompting for the user input.
+We take a look at main with Ghidla.
 
-**main**
 ```C
 undefined4 main(void)
 
 {
-   int iVar1;
-   char *pcVar2;
-   byte bVar3;
-   uint local_a4;
-   char local_a0 [128];
-   uint local_20;
-   uint local_1c;
-   long local_18;
-   int local_14;
-   
-   bVar3 = 0;
-   local_14 = fork();
-   pcVar2 = local_a0;
-   for (iVar1 = 0x20; iVar1 != 0; iVar1 = iVar1 + -1) {
-      pcVar2[0] = '\0';
-      pcVar2[1] = '\0';
-      pcVar2[2] = '\0';
-      pcVar2[3] = '\0';
-      pcVar2 = pcVar2 + ((uint)bVar3 * -2 + 1) * 4;
-   }
-   local_18 = 0;
-   local_a4 = 0;
-   if (local_14 == 0) {
-      prctl(1,1);
-      ptrace(PTRACE_TRACEME,0,0,0);
-      puts("Give me some shellcode, k");
-      gets(local_a0);
-   }
-   else {
-      do {
-          wait(&local_a4);
-          local_20 = local_a4;
-          if (((local_a4 & 0x7f) == 0) ||
-               (local_1c = local_a4, '\0' < (char)(((byte)local_a4 & 0x7f) + 1) >> 1)) {
-             puts("child is exiting...");
-             return 0;
-          }
-          local_18 = ptrace(PTRACE_PEEKUSER,local_14,0x2c,0);
-      } while (local_18 != 0xb);
-      puts("no exec() for you");
-      kill(local_14,9);
-   }
-   return 0;
+  uint __seed;
+  
+  __seed = time((time_t *)0x0);
+  srand(__seed);
+  puts("***********************************");
+  puts("*\t\tlevel03\t\t**");
+  puts("***********************************");
+  printf("Password:");
+  __isoc99_scanf();
+  test();
+  return 0;
 }
 ```
 
-In addition we see that the user input is not checked. The variable for it is called `local_a0` and stores up to 128 bytes, but the respective `gets()` call does not check if the user entered string exceeds the memory. There is also no further input sanitization, so this seems to be a good start for an exploit.
+When reviewing we notice that function calls do not match function prototypes. So we force correct prototypes(`int __isoc99_scanf(char * param0, int * param1)` and `void test (int param_1, int param_2)` with calling convention `_cdecl` at both) after that we get following:
 
+**main**
+
+```C
+undefined4 main(void)
+
+{
+  uint __seed;
+  int local_14 [4];
+  
+  __seed = time((time_t *)0x0);
+  srand(__seed);
+  puts("***********************************");
+  puts("*\t\tlevel03\t\t**");
+  puts("***********************************");
+  printf("Password:");
+  __isoc99_scanf("%d",local_14);
+  test(local_14[0],0x1337d00d);
+  return 0;
+}
+```
+
+Here we can see that we enter random we give user input and harcoded value `0x1337d00d` to **test ** function.
+
+So we take look at **test** function:
+
+**test**
+
+```C
+void test(int param_1,int param_2)
+
+{
+  EVP_PKEY_CTX *pEVar1;
+  uchar *in_stack_ffffffd8;
+  size_t *in_stack_ffffffdc;
+  uchar *in_stack_ffffffe0;
+  size_t in_stack_ffffffe4;
+  
+  pEVar1 = (EVP_PKEY_CTX *)(param_2 - param_1);
+  switch(pEVar1) {
+  default:
+    pEVar1 = (EVP_PKEY_CTX *)rand();
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x1:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x2:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x3:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x4:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x5:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x6:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x7:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x8:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x9:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x10:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x11:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x12:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x13:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x14:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+    break;
+  case (EVP_PKEY_CTX *)0x15:
+    decrypt(pEVar1,in_stack_ffffffd8,in_stack_ffffffdc,in_stack_ffffffe0,in_stack_ffffffe4);
+  }
+  return;
+}
+```
+
+From this we can see we call the function  **decrypt** in case depending on difference between input values `pEVar1 = (EVP_PKEY_CTX *)(param_2 - param_1);` calls when difference is between 0x1 and 0x15 we call it with input of that difference otherwise with random value. So we take look at  **decrypt**.
+
+**decrypt**
+
+``` C
+int decrypt(EVP_PKEY_CTX *ctx,uchar *out,size_t *outlen,uchar *in,size_t inlen)
+
+{
+  byte bVar1;
+  uint uVar2;
+  int iVar3;
+  byte *pbVar4;
+  byte *pbVar5;
+  int in_GS_OFFSET;
+  bool bVar6;
+  bool bVar7;
+  uint local_2c;
+  byte local_21 [17];
+  int local_10;
+  
+  local_10 = *(int *)(in_GS_OFFSET + 0x14);
+  local_21[0] = 0x51;
+  local_21[1] = 0x7d;
+  local_21[2] = 0x7c;
+  local_21[3] = 0x75;
+  local_21[4] = 0x60;
+  local_21[5] = 0x73;
+  local_21[6] = 0x66;
+  local_21[7] = 0x67;
+  local_21[8] = 0x7e;
+  local_21[9] = 0x73;
+  local_21[10] = 0x66;
+  local_21[0xb] = 0x7b;
+  local_21[0xc] = 0x7d;
+  local_21[0xd] = 0x7c;
+  local_21[0xe] = 0x61;
+  local_21[0xf] = 0x33;
+  local_21[0x10] = 0;
+  uVar2 = 0xffffffff;
+  pbVar4 = local_21;
+  do {
+    if (uVar2 == 0) break;
+    uVar2 = uVar2 - 1;
+    bVar1 = *pbVar4;
+    pbVar4 = pbVar4 + 1;
+  } while (bVar1 != 0);
+  local_2c = 0;
+  while( true ) {
+    bVar6 = local_2c < ~uVar2 - 1;
+    bVar7 = local_2c == ~uVar2 - 1;
+    if (!bVar6) break;
+    local_21[local_2c] = (byte)ctx ^ local_21[local_2c];
+    local_2c = local_2c + 1;
+  }
+  iVar3 = 0x11;
+  pbVar4 = local_21;
+  pbVar5 = (byte *)"Congratulations!";
+  do {
+    if (iVar3 == 0) break;
+    iVar3 = iVar3 + -1;
+    bVar6 = *pbVar4 < *pbVar5;
+    bVar7 = *pbVar4 == *pbVar5;
+    pbVar4 = pbVar4 + 1;
+    pbVar5 = pbVar5 + 1;
+  } while (bVar7);
+  if ((!bVar6 && !bVar7) == bVar6) {
+    iVar3 = system("/bin/sh");
+  }
+  else {
+    iVar3 = puts("\nInvalid Password");
+  }
+  if (local_10 == *(int *)(in_GS_OFFSET + 0x14)) {
+    return iVar3;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+```
 ## objdump
 
 Further useful information can be obtained for the used variables.
