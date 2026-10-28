@@ -284,26 +284,32 @@ So we need param_2 to be by 0x12 bigger than param_1
 We already know that param_2 = `0x1337d00d` and param_1 is user input. 
 So user input needs to be `0x1337d00d - 0x12 = 0x1337cffb`.
 
+
+
 # Design payload
 
-F7FCEFE2
+Since format variable for `scanf` function is ** %d **. So we need to convert hex value `0x1337cffb` to decimal `322424827`
 
-(python -c 'print("\xF7\xFC\xEF\xE2")'; cat) | ./level03
-
-(python -c 'import struct, sys, time; \
-target = struct.pack("<I", 0x1337D01F); \
-sys.stdout.write(target+ "\n"); \
-sys.stdout.flush(); \
-'; cat) | ./level03
-
-run <<< $(python3 -c "import sys; sys.stdout.buffer.write(b'\x13\x37\xD0\x1F')")
+# Exploit
 
 ```bash
-cat /home/users/level02/.pass
+
+level03@OverRide:~$ ./level03 
+***********************************
+*		level03		**
+***********************************
+Password:322424827
+$ whoami
+level04
+$ cat /home/users/level04/.pass    
+kgv3tkEb9h2mLkRsPkXRfc2mHbjMxQzvb2FrgKkf
+$ 
+
 ```
 
-and is
+
+# Pass
 
 ```
-PwBLgNa8p8MTKW57S7zxVAQCxnCpV8JqTTs9XEBv
+kgv3tkEb9h2mLkRsPkXRfc2mHbjMxQzvb2FrgKkf
 ```
