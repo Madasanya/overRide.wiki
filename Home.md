@@ -206,3 +206,4 @@ After:
 
 <img width="223" height="23" alt="image" src="https://github.com/user-attachments/assets/0cf96e59-8802-4380-a2f8-493f2ea693ce" />
 
+How arguments and return values appear depend on disassambled code, chosen prototype and Calling Convention.
