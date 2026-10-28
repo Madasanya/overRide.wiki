@@ -288,7 +288,7 @@ So user input needs to be `0x1337d00d - 0x12 = 0x1337cffb`.
 
 # Design payload
 
-Since format variable for `scanf` function is ** %d **. So we need to convert hex value `0x1337cffb` to decimal `322424827`
+Since format variable for `scanf` function is **%d**. So we need to convert hex value `0x1337cffb` to decimal `322424827`
 
 # Exploit
 
