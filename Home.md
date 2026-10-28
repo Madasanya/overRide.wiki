@@ -175,8 +175,31 @@ https://snapcraft.io/install/ghidra/debian
 
 ## Usage
 
+### Getting source code
+
 On opening create a project and then chose the `Code Browser` (first icon in tool chest)  
 <img width="178" height="73" alt="image" src="https://github.com/user-attachments/assets/f1790a3e-ed8f-4d21-a9bc-c8c60e28c84d" />  
 Afterwards the file to exploit needs to be imported and decompiled. We get the assembly code and and an example c code for the imported binary.  
 <img width="1325" height="765" alt="image" src="https://github.com/user-attachments/assets/5e6ebc52-12b0-42d5-9b11-55b83a07ab17" />
+
+### Forcing function prototype and calling convention
+
+When demopiled code assumes wrong function prototypes we can force diffrent once.  We cxcan do so by right clicking on function name choosing `Edit Function Signature`.
+
+<img width="431" height="543" alt="image" src="https://github.com/user-attachments/assets/1476abaa-9048-461b-97e5-9a192ea81c7f" />
+
+This gives us prompt window where we can choose wanted function prototype and Calling Convection.
+
+<img width="850" height="679" alt="image" src="https://github.com/user-attachments/assets/dfd240bb-a5d0-4819-b60d-d077eef7bd7f" />
+
+Fill the form and confirm with OK button.
+
+<img width="850" height="679" alt="image" src="https://github.com/user-attachments/assets/5a669b2e-dd61-4254-8352-d5102e2d9c46" />
+
+This results in changed decompiled code.
+Before:
+<img width="103" height="22" alt="image" src="https://github.com/user-attachments/assets/9765a17e-2b1f-44ce-a98d-67f238e2c5f2" />
+
+After:
+<img width="223" height="23" alt="image" src="https://github.com/user-attachments/assets/0cf96e59-8802-4380-a2f8-493f2ea693ce" />
 
