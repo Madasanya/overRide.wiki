@@ -197,9 +197,12 @@ Fill the form and confirm with OK button.
 <img width="850" height="679" alt="image" src="https://github.com/user-attachments/assets/5a669b2e-dd61-4254-8352-d5102e2d9c46" />
 
 This results in changed decompiled code.
+
 Before:
+
 <img width="103" height="22" alt="image" src="https://github.com/user-attachments/assets/9765a17e-2b1f-44ce-a98d-67f238e2c5f2" />
 
 After:
+
 <img width="223" height="23" alt="image" src="https://github.com/user-attachments/assets/0cf96e59-8802-4380-a2f8-493f2ea693ce" />
 
