@@ -4,7 +4,7 @@ The binary promts for user input. The input itself is printed again with changin
 
 ```bash
 level05@OverRide:~$ ./level05 
-Test
+Test #provided user input
 test
 level05@OverRide:~$
 ```
