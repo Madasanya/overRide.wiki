@@ -1,6 +1,6 @@
 # Program behavior
 
-The binary prints a string and prompts for a user input. After the user enters an arbitrary string, the program terminate with after printing `Invalid Password`.
+The binary prints a string and prompts for a user input two times. If Serial do not match Login nothing happens..
 
 ```bash
 level06@OverRide:~$ ./level06 
@@ -169,8 +169,6 @@ following results:
 | 5 | 6,230,298 |
 | 6 | 6,231,529 |
 
-
-
 Therefore, the valid serial number for the name `000000` is **6231529**.
 
 ## Input Calculation Tool
@@ -179,35 +177,35 @@ A small utility was developed to automate the checksum calculation and
 generate the corresponding serial number for a given name.
 
 The source code of this utility can be found in
-`/resources/auth\\\_calc.c`.
-
+`/resources/auth_calc.c`.
 
 
 
 # Design payload
 
-Since format variable for `scanf` function is **%d**. So we need to convert hex value `0x1337cffb` to decimal `322424827`
+Explot is any numeric Login with 6 chars or more and calculated Serial with provided tool (or example)
 
 # Exploit
 
 ```bash
-
-level03@OverRide:~$ ./level03 
+level06@OverRide:~$ ./level06 
 ***********************************
-*		level03		**
+*        level06          *
 ***********************************
-Password:322424827
-$ whoami
-level04
-$ cat /home/users/level04/.pass    
-kgv3tkEb9h2mLkRsPkXRfc2mHbjMxQzvb2FrgKkf
-$ 
-
+-> Enter Login: 000000
+***********************************
+***** NEW ACCOUNT DETECTED ********
+***********************************
+-> Enter Serial: 6231529
+Authenticated!
+$ cat /home/users/level07/.pass
+GbcPDRgsFK77LNnnuh7QyFYA2942Gp8yKj9KrWD8
+$ exit
 ```
 
 
 # Pass
 
 ```
-kgv3tkEb9h2mLkRsPkXRfc2mHbjMxQzvb2FrgKkf
+GbcPDRgsFK77LNnnuh7QyFYA2942Gp8yKj9KrWD8
 ```
