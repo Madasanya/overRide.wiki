@@ -93,7 +93,7 @@ First, the function removes the newline character and checks that the
 input contains at least six characters:
 
 ``` c
-sVar1 = strnlen(param\\\_1, 0x20);
+sVar1 = strnlen(param_1, 0x20);
 if ((int)sVar1 < 6) {
     uVar2 = 1;
 }
@@ -130,7 +130,8 @@ local_14 = local_14 + ((int)param_1[local_18] ^ local_14) % 0x539;
 
 Since `0x539` is 1337 in decimal, the update can be written as:
 
-_x(i+1) = x(i) + ((ci XOR x(i)) % 1337)_
+ _x(i+1) = x(i) + ((ci XOR x(i)) % 1337)_
+
 The resulting checksum is carried over to the next iteration, making
 each calculation dependent on the previous one.
 
