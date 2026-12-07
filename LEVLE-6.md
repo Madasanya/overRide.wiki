@@ -103,12 +103,12 @@ It then initializes an unsigned integer using the ASCII value of the
 fourth character (index 3), a bitwise XOR operation, and a fixed offset:
 
 ``` c
-local\\\_14 = ((int)param\\\_1\\\[3] ^ 0x1337U) + 0x5eeded;
+local_14 = ((int)param_1[3] ^ 0x1337U) + 0x5eeded;
 ```
 
 This can be expressed mathematically as:
 
-\[ x\_0 = (c\_3 `\\\\oplus `{=tex}0x1337) + 0x5eeded ]
+ _x0 = (c3 XOR 0x1337) + 0x5eeded_
 
 Where (c\_i) represents the ASCII value of the character at position (i).
 
@@ -116,7 +116,7 @@ Next, the function iterates over every character in the input.
 Characters with ASCII values below 32 are rejected:
 
 ``` c
-if (param\\\_1\\\[local\\\_18] < ' ') {
+if (param_1[local_18] < ' ') {
     return 1;
 }
 ```
@@ -125,14 +125,12 @@ For each remaining character, the checksum is updated using the
 following statement:
 
 ``` c
-local\\\_14 = local\\\_14 +
-    ((int)param\\\_1\\\[local\\\_18] ^ local\\\_14) % 0x539;
+local_14 = local_14 + ((int)param_1[local_18] ^ local_14) % 0x539;
 ```
 
 Since `0x539` is 1337 in decimal, the update can be written as:
 
-\[ `\\\\boxed{x\\\_{i+1} = x\\\_i + ((c\\\_i \\\\oplus x\\\_i) \\\\bmod 1337)}`{=tex} ]
-
+_x(i+1) = x(i) + ((ci XOR x(i)) % 1337)_
 The resulting checksum is carried over to the next iteration, making
 each calculation dependent on the previous one.
 
@@ -140,7 +138,7 @@ After processing all characters, the final checksum is compared against
 the serial number supplied by the user:
 
 ``` c
-if (param\\\_2 == local\\\_14) {
+if (param_2 == local_14) {
     uVar2 = 0;
 }
 ```
@@ -153,24 +151,22 @@ For the input `000000`, every character has an ASCII value of 48.
 
 The initial checksum is:
 
-\[ x\_0 = (48 `\\\\oplus `{=tex}0x1337) + 0x5eeded ]
+ _x0 = (48 XOR 0x1337) + 0x5eeded_
 
-\[ x\_0 = 6226164 ]
+ _x0 = 6226164_
 
 Applying the iterative equation to all six characters produces the
 following results:
 
-&#x20;      Step    Checksum
-
-\---
-
-&#x20;   Initial   6,226,164
-1   6,227,208
-2   6,228,055
-3   6,228,380
-4   6,229,030
-5   6,230,298
-6   6,231,529
+| Step | Checksum |
+|---:|---:|
+| Initial | 6,226,164 |
+| 1 | 6,227,208 |
+| 2 | 6,228,055 |
+| 3 | 6,228,380 |
+| 4 | 6,229,030 |
+| 5 | 6,230,298 |
+| 6 | 6,231,529 |
 
 
 
