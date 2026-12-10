@@ -525,7 +525,8 @@ input114_2 = "1073741938"
 input116_1 = "4160264172"
 input116_2 = "116"
 input_quit = "quit"
-for v in [input_store, input114_1, input114_2, input_store, input116_1, input116_2, input_quit]:                                                                    sys.stdout.write(v + "\n")
+for v in [input_store, input114_1, input114_2, input_store, input116_1, input116_2, input_quit]:                                                                     
+    sys.stdout.write(v + "\n")
     sys.stdout.flush()
     time.sleep(0.5)'; cat) | ./level07
 ----------------------------------------------------
